@@ -77,6 +77,15 @@ test('an amount grouped by spaces is cut out whole, with its decimals', () => {
   assert.deepEqual(isolated('من 12 900 إلى 15 000، أو 0555 12 34 56'), ['12 900', '15 000', '0555 12 34 56']);
 });
 
+test('an amount grouped the South Asian way is cut out whole', () => {
+  for (const amount of ['1 00 000', '10 00 000', '1 23 45 678', '12 34 56 789', '1 00 00 000']) {
+    assert.deepEqual(isolated(`قیمت ${amount} روپے ہے`), [amount], amount);
+  }
+  assert.deepEqual(isolated('قیمت 10 00 000.50 روپے ہے'), ['10 00 000.50']);
+  assert.deepEqual(isolated('السعر 12 34 567 دج'), ['12 34 567']);
+  assertStays(['12 34 56 78', '10 20 30 40', '10 00 0000', '010 00 000']);
+});
+
 test('an amount after a Hebrew word stays in the text, since Hebrew writes 12,900', () => {
   assert.deepEqual(isolated('המחיר 12 900 ₪, טלפון 054 123 4567'), ['054 123 4567']);
   assert.deepEqual(isolated('פלייסטיישן 5 825 ג׳יגה, זמין בגדלים 100 200 300'), []);

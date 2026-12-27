@@ -22,10 +22,12 @@ const RIGHT_TO_LEFT_MARK = /[\u05BE\u05C0\u05C3\u05C6\u05F3\u05F4\u061B\u061E\u0
 // What makes a number part of a code, a size or a percentage: `AB12 900`, `15 128GB`, `10 100%`.
 const JOINED_BEFORE = /[\w.,/%\u066a×#\u2010\u2011-]/;
 const JOINED_AFTER = /[\w%\u066a×]/;
-// An amount under a billion. Two or three numbers side by side may have this form too, such as the sizes
-// `100 200 300`: nothing in the text tells them apart, so they are read as an amount, what the form usually is. Only
-// a number and the storage of a phone or a computer, as in `15 128`, are read as two.
-const GROUPED_AMOUNT = /^(?!\d\d? (?:128|256|512)$)[1-9]\d{0,2}(?: \d{3}){1,2}(?:[.,]\d+)?$/;
+// An amount under a billion, in groups of three or, in South Asia, by the lakh and the crore: groups of two after a
+// first group of one or two digits, as in `10 00 000`. Two or three numbers side by side may have this form too, such
+// as the sizes `100 200 300`: nothing in the text tells them apart, so they are read as an amount, what the form
+// usually is. Only a number and the storage of a phone or a computer, as in `15 128`, are read as two.
+const GROUPED_AMOUNT =
+  /^(?!\d\d? (?:128|256|512)$)[1-9](?:\d{0,2}(?: \d{3}){1,2}|\d?(?: \d{2}){1,3} \d{3})(?:[.,]\d+)?$/;
 // Hebrew writes 12,900, so after a Hebrew word `12 900` is more often two numbers than an amount. The browser draws
 // `054-123-4567` in order there, as it does after a Latin word.
 const HEBREW = /\p{Script=Hebrew}/u;
